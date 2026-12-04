@@ -79,7 +79,10 @@ class AdvertisementView(MethodView):
         if 'description' in json_data:
             advertisement.description = json_data['description']
 
-        add_advertisement(advertisement)
+        try:
+            request.session.commit()
+        except IntegrityError:
+            raise HttpError(400, 'Advertisement already exists')
 
         return jsonify(advertisement.dict)
 
@@ -89,7 +92,7 @@ class AdvertisementView(MethodView):
         request.session.delete(advertisement)
         request.session.commit()
 
-        return jsonify({'message': 'Advertisement has been deleted'})
+        return '', 204
 
 
 advertisement_view = AdvertisementView.as_view('advertisement')

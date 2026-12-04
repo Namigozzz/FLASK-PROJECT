@@ -33,7 +33,7 @@ class Advertisement(Base):
     __tablename__ = 'advertisements'
 
     id: MappedColumn[int] = mapped_column(Integer, primary_key=True)
-    title: MappedColumn[str] = mapped_column(String, unique=True, nullable=False)
+    title: MappedColumn[str] = mapped_column(String, nullable=False)
     description: MappedColumn[str] = mapped_column(Text, nullable=False)
     created_at: MappedColumn[datetime.datetime] = mapped_column(DateTime, default=func.now(), nullable=False)
     owner: MappedColumn[str] = mapped_column(String, nullable=False)
