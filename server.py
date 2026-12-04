@@ -87,7 +87,7 @@ class AdvertisementView(MethodView):
         return jsonify(advertisement.dict)
 
 
-    def delete(self, advertisement_id: int) -> dict:
+    def delete(self, advertisement_id: int) -> tuple:
         advertisement = get_advertisement(advertisement_id)
         request.session.delete(advertisement)
         request.session.commit()
